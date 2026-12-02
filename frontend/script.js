@@ -393,7 +393,7 @@ async function renderPositions(userAddress) {
         <div class="progress-label"><span>Tier progress</span><span>${progress.label}</span></div>
         <div class="progress-bar"><div class="progress-fill" style="width: ${progress.pct}%"></div></div>
       </div>
-      <button class="claim-btn" data-token-id="${tokenId.toString()}" ${isActive && isOwner ? "" : "disabled"}>Claim Rewards</button>
+      <button class="claim-btn" data-token-id="${tokenId.toString()}" ${isActive && isOwner ? "" : "disabled"}>Claim rewards &rarr;</button>
     </div>
   `;
 }
@@ -422,7 +422,7 @@ async function connectWallet() {
   } catch (err) {
     console.error("[holdfast] connect failed:", err);
     setWalletStatus("Connection rejected");
-    setConnectButton("Connect Wallet", false);
+    setConnectButton("Connect wallet", false);
   }
 }
 
@@ -450,7 +450,7 @@ if (mmProvider) {
     if (accounts.length === 0) {
       account = null; walletClient = null;
       setWalletStatus("Not connected");
-      setConnectButton("Connect Wallet", false);
+      setConnectButton("Connect wallet", false);
       $("positions-body").innerHTML = `<p class="muted">Connect wallet to view positions</p>`;
     } else {
       account = accounts[0];

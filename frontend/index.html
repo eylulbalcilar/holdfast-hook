@@ -41,6 +41,7 @@
       <span class="brand-name">holdfast</span>
     </a>
     <nav class="nav-links">
+      <a class="nav-link" href="#sim"><span>00</span>Live pool</a>
       <a class="nav-link" href="#problem"><span>01</span>Problem</a>
       <a class="nav-link" href="#mechanism"><span>02</span>Mechanism</a>
       <a class="nav-link" href="#architecture"><span>03</span>Architecture</a>
@@ -86,18 +87,63 @@
       </div>
     </section>
 
-    <div class="field" aria-hidden="true">
-      <canvas></canvas>
-      <p class="field-cap mono"><span>holdfast (n.)</span> the root-like base that keeps kelp fixed to rock while the sea moves around it.</p>
-      <p class="field-hint mono">Move through it &rarr;</p>
-    </div>
-
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
         <span>Retention scoring</span><i></i><span>Partial IL compensation</span><i></i><span>Bronze / Silver / Gold</span><i></i><span>Aave V3 yield</span><i></i><span>No extra swapper fee</span><i></i>
         <span>Retention scoring</span><i></i><span>Partial IL compensation</span><i></i><span>Bronze / Silver / Gold</span><i></i><span>Aave V3 yield</span><i></i><span>No extra swapper fee</span><i></i>
       </div>
     </div>
+
+    <!-- LIVE POOL SIMULATION -->
+    <section id="sim" class="section sim">
+      <div class="section-head cols">
+        <span class="idx mono">(00) Live pool</span>
+        <h2>Stay through the storm, <em>get paid for it</em>.</h2>
+        <p class="lead">A simulated WETH/USDC pool running the Holdfast rules. Other LPs leave when volatility spikes. Your position holds, builds score, climbs tiers and earns a share of a bonus pool funded by swaps.</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="sim-chart">
+          <div class="sim-bar mono">
+            <span>WETH/USDC &middot; liquidity by price</span>
+            <span>Block <b data-k="block">0</b></span>
+          </div>
+          <canvas aria-label="Liquidity across price, with your position highlighted"></canvas>
+          <div class="sim-legend mono">
+            <span><i class="sw sw-you"></i>Your position</span>
+            <span><i class="sw sw-lp"></i>Other LPs</span>
+            <span><i class="sw sw-px"></i>Price</span>
+          </div>
+          <div class="sim-ctl">
+            <button class="btn btn-ink" type="button" data-storm>Trigger volatility</button>
+            <button class="btn btn-line" type="button" data-exit>Exit position</button>
+          </div>
+        </div>
+
+        <dl class="sim-stats">
+          <div class="st-row"><dt>Price</dt><dd data-k="price">-</dd></div>
+          <div class="st-row"><dt>Volatility multiplier</dt><dd data-k="mult">1.00&times;</dd></div>
+          <div class="st-row"><dt>Pool depth at price</dt><dd data-k="depth">100%</dd></div>
+          <div class="st-row st-gap"><dt>Your score</dt><dd data-k="score">0</dd></div>
+          <div class="st-row"><dt>Tenure</dt><dd data-k="tenure">0 blocks</dd></div>
+          <div class="st-row"><dt>IL exposure</dt><dd data-k="il">0.00%</dd></div>
+          <div class="st-tier">
+            <div class="st-tier-head"><dt>Tier</dt><dd data-k="tier">None</dd></div>
+            <div class="tier-track" aria-hidden="true">
+              <span data-seg="0"><i></i><em>Bronze</em></span>
+              <span data-seg="1"><i></i><em>Silver</em></span>
+              <span data-seg="2"><i></i><em>Gold</em></span>
+            </div>
+          </div>
+          <div class="st-row st-gap"><dt>Bonus pool</dt><dd data-k="pool">0.00 USDC</dd></div>
+          <div class="st-row"><dt>of which Aave yield</dt><dd data-k="yield">0.0000</dd></div>
+          <div class="st-row st-claim"><dt>Your est. claim</dt><dd data-k="claim">-</dd></div>
+        </dl>
+      </div>
+
+      <ol class="sim-log mono" aria-live="polite"></ol>
+      <p class="sim-note mono">Simulated. Thresholds are scaled down so a full cycle fits in a couple of minutes. Fee capture, tier split and IL math follow the contract.</p>
+    </section>
 
     <!-- PROBLEM -->
     <section id="problem" class="section on-khaki">
@@ -106,15 +152,6 @@
         <h2>Mercenary capital leaves <em>exactly</em> when you need it most.</h2>
         <p class="lead">In volatile pools, LPs withdraw at the worst moment. Impermanent loss drives them out, depth collapses, and slippage spikes for everyone left behind.</p>
       </div>
-      <figure class="vol">
-        <canvas aria-hidden="true"></canvas>
-        <figcaption class="vol-read mono">
-          <span><em>Price</em> vs. LP range</span>
-          <span>Volatility multiplier <b data-mult>1.00&times;</b></span>
-          <span class="vol-state" data-state>In range</span>
-        </figcaption>
-      </figure>
-
       <div class="rule-grid">
         <article>
           <span class="mono n">A</span>

@@ -231,6 +231,194 @@ function landscape() {
   })(0);
 }
 
+/* ---------- Hold or exit ---------- */
+// The mark is drawn as a field of square pixels. While the switch is on Hold the pixels stay
+// assembled, the cursor nudges them, and score, tenure and tier grow. Switching to Exit drops
+// the pixels to the floor and resets everything, the same way an exiting LP loses its standing.
+function holdOrExit() {
+  const section = document.querySelector(".hold");
+  if (!section) return;
+  const stage = section.querySelector(".hold-stage");
+  const canvas = section.querySelector(".pixels");
+  const toggle = section.querySelector(".toggle");
+  const ctx = canvas.getContext("2d");
+  const out = (k) => section.querySelector(`[data-h="${k}"]`);
+  const TIERS = [
+    { name: "Bronze", score: 120, blocks: 60, color: "#9a6b3f" },
+    { name: "Silver", score: 420, blocks: 200, color: "#8d939c" },
+    { name: "Gold", score: 950, blocks: 420, color: "#c29a45" },
+  ];
+  let W = 0, H = 0, cell = 8, parts = [], dust = [];
+  let on = true, visible = false, score = 0, tenure = 0, tier = -1, acc = 0, last = 0;
+  const mouse = { x: -1e4, y: -1e4 };
+
+  function build() {
+    const r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    // Rasterise the mark offscreen and sample it on a grid.
+    const size = Math.min(W, H) * 0.56;
+    cell = Math.max(5, Math.round(size / 30));
+    const off = document.createElement("canvas");
+    off.width = Math.ceil(W); off.height = Math.ceil(H);
+    const o = off.getContext("2d");
+    const x0 = W / 2 - size / 2, y0 = H * 0.42 - size / 2, u = size / 64;
+    const rr = (x, y, w, h, rad) => { o.beginPath(); o.roundRect(x, y, w, h, rad); o.fill(); };
+    o.fillStyle = "#f00";
+    rr(x0 + 12 * u, y0 + 10 * u, 10 * u, 44 * u, 5 * u);
+    rr(x0 + 42 * u, y0 + 10 * u, 10 * u, 44 * u, 5 * u);
+    o.fillStyle = "#0f0";
+    o.beginPath(); o.arc(x0 + 32 * u, y0 + 32 * u, 7 * u, 0, Math.PI * 2); o.fill();
+    const img = o.getImageData(0, 0, off.width, off.height).data;
+
+    const old = parts;
+    parts = [];
+    dust = [];
+    for (let y = cell / 2; y < H; y += cell) {
+      for (let x = cell / 2; x < W; x += cell) {
+        const i = (Math.floor(y) * off.width + Math.floor(x)) * 4;
+        const isBar = img[i] > 128, isDot = img[i + 1] > 128;
+        if (isBar || isDot) {
+          parts.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, dot: isDot, delay: 0, rest: false });
+        } else if (Math.random() < 0.05) {
+          dust.push({ x, y, a: 0.05 + Math.random() * 0.12 });
+        }
+      }
+    }
+    if (!on) parts.forEach((p) => { p.y = H - 118 - Math.random() * cell * 3; p.x = p.hx + (Math.random() - 0.5) * 80; p.rest = true; });
+    return old;
+  }
+
+  function scatter() {
+    parts.forEach((p) => {
+      p.vx = (Math.random() - 0.5) * 6 + (p.hx - W / 2) * 0.02;
+      p.vy = -Math.random() * 5 - 1;
+      p.delay = Math.random() * 18;
+      p.rest = false;
+    });
+  }
+  function gather() {
+    parts.forEach((p) => {
+      p.delay = (Math.abs(p.hx - W / 2) + Math.abs(p.hy - H / 2)) / 18 + Math.random() * 6;
+      p.rest = false;
+    });
+  }
+
+  function physics() {
+    const floor = H - 118;
+    for (const p of parts) {
+      if (p.delay > 0) { p.delay--; continue; }
+      if (on) {
+        p.vx += (p.hx - p.x) * 0.09;
+        p.vy += (p.hy - p.y) * 0.09;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+        if (d < 80 && d > 0.01) { const f = (1 - d / 80) * 5; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
+        p.vx *= 0.74; p.vy *= 0.74;
+      } else if (!p.rest) {
+        p.vy += 0.45;
+        p.vx *= 0.99;
+        if (p.y >= floor) { p.y = floor; p.vy *= -0.28; p.vx *= 0.7; if (Math.abs(p.vy) < 0.6) { p.vy = 0; p.rest = true; } }
+        if (p.x < cell / 2 || p.x > W - cell / 2) p.vx *= -0.6;
+      }
+      p.x += p.vx; p.y += p.vy;
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgb(40, 45, 58)";
+    for (const d of dust) { ctx.globalAlpha = d.a; ctx.fillRect(d.x - 1, d.y - 1, 2, 2); }
+    ctx.globalAlpha = 1;
+    const sz = cell * 0.78;
+    const dotColor = tier >= 0 ? TIERS[tier].color : KHAKI;
+    for (const p of parts) {
+      ctx.fillStyle = p.dot ? dotColor : "#282d3a";
+      ctx.fillRect(p.x - sz / 2, p.y - sz / 2, sz, sz);
+    }
+  }
+
+  function tick() {
+    if (on) {
+      tenure += 1;
+      score += 1.6 + Math.random() * 0.8;
+      const next = TIERS[tier + 1];
+      if (next && score >= next.score && tenure >= next.blocks) tier++;
+    } else {
+      score *= 0.7; tenure = Math.floor(tenure * 0.7); tier = -1;
+      if (score < 0.5) score = 0;
+    }
+    out("score").textContent = Math.round(score).toLocaleString("en-US");
+    out("tenure").textContent = tenure.toLocaleString("en-US");
+    out("tier").textContent = tier >= 0 ? TIERS[tier].name : "None";
+  }
+
+  function setOn(v) {
+    on = v;
+    toggle.classList.toggle("is-on", on);
+    toggle.setAttribute("aria-checked", String(on));
+    toggle.setAttribute("aria-label", on ? "Hold position" : "Exited position");
+    section.classList.toggle("is-off", !on);
+    if (on) gather(); else scatter();
+  }
+
+  toggle.addEventListener("click", () => setOn(!on));
+  stage.addEventListener("pointermove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  }, { passive: true });
+  stage.addEventListener("pointerleave", () => { mouse.x = mouse.y = -1e4; });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+  } else visible = true;
+  window.addEventListener("resize", () => { build(); draw(); });
+
+  build();
+  tick();
+  draw();
+  (function frame(t) {
+    if (visible) {
+      acc += Math.min(200, t - (last || t));
+      while (acc >= 100) { tick(); acc -= 100; }
+      if (!reduce) physics();
+      else parts.forEach((p) => { if (on) { p.x = p.hx; p.y = p.hy; } else { p.y = H - 118; } });
+      draw();
+    }
+    last = t;
+    requestAnimationFrame(frame);
+  })(0);
+}
+
+/* ---------- Dial turns with the page ---------- */
+function dial() {
+  const band = document.querySelector(".dial-band");
+  if (!band) return;
+  const rot = band.querySelector(".dial-rot");
+  const ticks = band.querySelector(".dial-ticks");
+  const ns = "http://www.w3.org/2000/svg";
+  for (let i = 0; i < 120; i++) {
+    const a = (i / 120) * Math.PI * 2;
+    const r1 = 270, r2 = i % 10 === 0 ? 288 : 278;
+    const l = document.createElementNS(ns, "line");
+    l.setAttribute("x1", 300 + r1 * Math.cos(a)); l.setAttribute("y1", 300 + r1 * Math.sin(a));
+    l.setAttribute("x2", 300 + r2 * Math.cos(a)); l.setAttribute("y2", 300 + r2 * Math.sin(a));
+    ticks.appendChild(l);
+  }
+  if (reduce) return;
+  let ticking = false;
+  const update = () => {
+    const r = band.getBoundingClientRect();
+    const p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+    rot.style.transform = `rotate(${(p * 220 - 60).toFixed(2)}deg)`;
+    ticks.style.transform = `rotate(${(-p * 90).toFixed(2)}deg)`;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
 /* ---------- Statement: words light up as you scroll ---------- */
 function statement() {
   const p = document.querySelector("[data-lit]");
@@ -276,7 +464,7 @@ function chrome() {
 /* ---------- Scroll reveal ---------- */
 function reveal() {
   if (reduce || !("IntersectionObserver" in window)) return;
-  const sel = ".block-head h2, .block-lead, .line, .card, .facts, .tier, .flow, .steps li, .addrs a, .cta a";
+  const sel = ".block-head h2, .block-lead, .line, .card, .tile, .tier, .flow, .steps li, .addrs a, .cta a, .hold-copy > *, .hold-stage, .dial, .dial-copy";
   const els = Array.from(document.querySelectorAll(sel));
   els.forEach((el) => {
     const group = Array.from(el.parentElement.children).filter((x) => x.matches(sel));
@@ -292,6 +480,8 @@ function reveal() {
 }
 
 landscape();
+holdOrExit();
+dial();
 statement();
 chrome();
 reveal();

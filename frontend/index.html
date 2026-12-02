@@ -26,6 +26,7 @@
     <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="7" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.8v6.4l5.2-3.2z" fill="currentColor"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10.2A6 6 0 0 1 18 10.8C18 15.6 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-toggle" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="9.2" width="6" height="5.6" rx="1.6" fill="currentColor"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-score" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 7.8-7 9.5-4-1.7-7-5.1-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -48,6 +49,7 @@
   <!-- Dock -->
   <nav class="dock" aria-label="Sections">
     <a href="#top" data-label="Overview" aria-label="Overview"><svg><use href="#i-home"/></svg></a>
+    <a href="#hold" data-label="Hold or exit" aria-label="Hold or exit"><svg><use href="#i-toggle"/></svg></a>
     <a href="#why" data-label="Why" aria-label="Why"><svg><use href="#i-wave"/></svg></a>
     <a href="#how" data-label="Mechanism" aria-label="Mechanism"><svg><use href="#i-gear"/></svg></a>
     <a href="#tiers" data-label="Tiers" aria-label="Tiers"><svg><use href="#i-layers"/></svg></a>
@@ -90,6 +92,28 @@
       <p class="lit" data-lit>Volatile pools lose their liquidity exactly when they need it most. Holdfast moves the incentive inside the hook itself, with no external token and no lockup. It measures loyalty, scores it, and pays for it from the pool&rsquo;s own fees.</p>
     </section>
 
+    <!-- HOLD OR EXIT -->
+    <section id="hold" class="hold">
+      <div class="hold-copy">
+        <span class="eyebrow mono">Hold or exit</span>
+        <h2>One switch decides who gets paid.</h2>
+        <p>Stay subscribed and your score, tenure and tier stay assembled. Exit and they scatter, the same way mercenary liquidity does. Flip it and see.</p>
+        <dl class="hold-read">
+          <div><dt class="mono">Score</dt><dd data-h="score">0</dd></div>
+          <div><dt class="mono">Blocks held</dt><dd data-h="tenure">0</dd></div>
+          <div><dt class="mono">Tier</dt><dd data-h="tier">None</dd></div>
+        </dl>
+      </div>
+      <div class="hold-stage">
+        <canvas class="pixels" aria-hidden="true"></canvas>
+        <button class="toggle is-on" type="button" role="switch" aria-checked="true" aria-label="Hold position">
+          <span class="toggle-t mono" data-off>Exit</span>
+          <span class="toggle-knob" aria-hidden="true"></span>
+          <span class="toggle-t mono" data-on>Hold</span>
+        </button>
+      </div>
+    </section>
+
     <!-- WHY -->
     <section id="why" class="block">
       <div class="block-head">
@@ -124,32 +148,59 @@
       </div>
       <div class="cards">
         <article class="card">
-          <span class="ico"><svg><use href="#i-score"/></svg></span>
+          <div class="card-art"><svg><use href="#i-score"/></svg></div>
+          <span class="ctag mono">&lt;score&gt;</span>
           <h3>Retention scoring</h3>
           <p>Each position accrues score from liquidity share, tenure in blocks and pool volatility. Staying power counts, not just size.</p>
-          <code class="formula">score = share &times; blocks &times; &sigma;</code>
+          <span class="ctag mono">&lt;/score&gt;</span>
         </article>
         <article class="card">
-          <span class="ico"><svg><use href="#i-shield"/></svg></span>
+          <div class="card-art"><svg><use href="#i-shield"/></svg></div>
+          <span class="ctag mono">&lt;il&gt;</span>
           <h3>Partial IL compensation</h3>
-          <p>Realized IL is computed at claim time with log-return math (Solady <code>lnWad</code>) and part of it is paid from the bonus pool. Partial, bounded, not a hedge.</p>
+          <p>Realized IL is computed at claim time with log-return math (Solady <code>lnWad</code>) and part of it is paid from the bonus pool. Partial, not a hedge.</p>
+          <span class="ctag mono">&lt;/il&gt;</span>
         </article>
-        <article class="card">
-          <span class="ico"><svg><use href="#i-layers"/></svg></span>
+        <article class="card card-ink">
+          <div class="card-art"><svg><use href="#i-layers"/></svg></div>
+          <span class="ctag mono">&lt;tier&gt;</span>
           <h3>Tier badges</h3>
           <p>Bronze, Silver and Gold need a score threshold and a minimum tenure. The dual rule filters capital that arrives and leaves quickly.</p>
+          <span class="ctag mono">&lt;/tier&gt;</span>
         </article>
         <article class="card">
-          <span class="ico"><svg><use href="#i-yield"/></svg></span>
+          <div class="card-art"><svg><use href="#i-yield"/></svg></div>
+          <span class="ctag mono">&lt;yield&gt;</span>
           <h3>Aave V3 compounding</h3>
           <p>Idle bonus pool USDC is supplied to Aave V3 as aUSDC, so the reward pool earns yield while it waits to be claimed.</p>
+          <span class="ctag mono">&lt;/yield&gt;</span>
         </article>
       </div>
-      <div class="facts">
-        <div><b>15%</b><span>of the existing pool fee goes to the bonus pool</span></div>
-        <div><b>0 bps</b><span>extra cost for swappers</span></div>
-        <div><b>1.0&ndash;1.5&times;</b><span>capture scaled by volatility</span></div>
-        <div><b>138 + 8</b><span>unit tests and Base fork tests</span></div>
+      <div class="tiles">
+        <article class="tile tile-ink">
+          <header class="mono"><span>holdfast</span><span>Fee capture</span></header>
+          <h4>15% of pool fees</h4>
+          <p>Redirected from the existing pool fee into the bonus pool.</p>
+          <svg><use href="#i-wave"/></svg>
+        </article>
+        <article class="tile">
+          <header class="mono"><span>holdfast</span><span>Swappers</span></header>
+          <h4>0 bps extra</h4>
+          <p>Swap costs stay exactly what the pool already charges.</p>
+          <svg><use href="#i-arrow"/></svg>
+        </article>
+        <article class="tile tile-khaki">
+          <header class="mono"><span>holdfast</span><span>Volatility</span></header>
+          <h4>1.0 to 1.5&times; capture</h4>
+          <p>The share scales up when the pool needs loyal depth most.</p>
+          <svg><use href="#i-score"/></svg>
+        </article>
+        <article class="tile">
+          <header class="mono"><span>holdfast</span><span>Tested</span></header>
+          <h4>138 + 8 tests</h4>
+          <p>Unit tests plus fork tests against Base mainnet Aave V3.</p>
+          <svg><use href="#i-shield"/></svg>
+        </article>
       </div>
     </section>
 
@@ -192,6 +243,23 @@
           </div>
         </article>
       </div>
+    </section>
+
+    <!-- DIAL -->
+    <section class="dial-band" aria-label="The loyalty loop">
+      <div class="dial" aria-hidden="true">
+        <svg viewBox="0 0 600 600">
+          <defs><path id="ring" d="M300,300 m-232,0 a232,232 0 1,1 464,0 a232,232 0 1,1 -464,0"/></defs>
+          <circle cx="300" cy="300" r="270" fill="none" stroke="currentColor" stroke-opacity="0.14"/>
+          <circle cx="300" cy="300" r="196" fill="none" stroke="currentColor" stroke-opacity="0.14"/>
+          <g class="dial-rot">
+            <text><textPath href="#ring" textLength="1450">score &#183; tenure &#183; tier &#183; capture &#183; yield &#183; il &#183; score &#183; tenure &#183; tier &#183; capture &#183; yield &#183; il &#183;</textPath></text>
+          </g>
+          <g class="dial-ticks"></g>
+        </svg>
+        <div class="dial-c"><span>loyalty</span><i></i><b>held</b></div>
+      </div>
+      <p class="dial-copy">Every part of the loop turns around one thing: <em>staying in the pool</em> while it is hard to.</p>
     </section>
 
     <!-- ARCHITECTURE -->
@@ -273,7 +341,7 @@
     </section>
 
     <!-- CTA -->
-    <section class="cta">
+    <section class="cta cta-pattern">
       <a href="./app.html">Start holding <svg><use href="#i-arrow"/></svg></a>
     </section>
   </main>

@@ -11,20 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="landing.css" />
-  <script>
-    // Tier badge image fallback: ipfs.io first, then the Pinata gateway, then a plain text tile.
-    window.badgeFallback = function (img) {
-      const cid = (img.getAttribute("src").split("/ipfs/")[1] || "").split("?")[0];
-      if (img.dataset.fb !== "1" && cid) {
-        img.dataset.fb = "1";
-        img.src = "https://gateway.pinata.cloud/ipfs/" + cid;
-      } else {
-        img.style.display = "none";
-        const fig = img.closest(".tier-art");
-        if (fig) fig.classList.add("show-fallback");
-      }
-    };
-  </script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -177,8 +163,7 @@
       <div class="tiers">
         <article class="tier">
           <figure class="tier-art">
-            <img loading="lazy" alt="Holdfast Bronze badge" src="https://ipfs.io/ipfs/bafybeib4dfg5kskb2lhzzqtnnc73qhk4ozvj47dgjvlasznxwzziqmawtu" onerror="badgeFallback(this)" />
-            <span class="tier-fallback">Bronze</span>
+            <img loading="lazy" alt="Holdfast Bronze badge" src="assets/tiers/bronze.svg" width="800" height="800" />
           </figure>
           <div class="tier-body">
             <span class="mono">T1</span>
@@ -188,8 +173,7 @@
         </article>
         <article class="tier">
           <figure class="tier-art">
-            <img loading="lazy" alt="Holdfast Silver badge" src="https://ipfs.io/ipfs/bafybeihuecdmxzpenppjpednxceasu3443oegd3h6fdk24vxzzspuihu7y" onerror="badgeFallback(this)" />
-            <span class="tier-fallback">Silver</span>
+            <img loading="lazy" alt="Holdfast Silver badge" src="assets/tiers/silver.svg" width="800" height="800" />
           </figure>
           <div class="tier-body">
             <span class="mono">T2</span>
@@ -199,8 +183,7 @@
         </article>
         <article class="tier">
           <figure class="tier-art">
-            <img loading="lazy" alt="Holdfast Gold badge" src="https://ipfs.io/ipfs/bafybeigexmwtn6ke3ihm7skthoupw2rjprir6eehmwsylabfsggp6nnyiu" onerror="badgeFallback(this)" />
-            <span class="tier-fallback">Gold</span>
+            <img loading="lazy" alt="Holdfast Gold badge" src="assets/tiers/gold.svg" width="800" height="800" />
           </figure>
           <div class="tier-body">
             <span class="mono">T3</span>
@@ -215,7 +198,7 @@
     <section id="architecture" class="block">
       <div class="block-head">
         <span class="eyebrow mono">Architecture</span>
-        <h2>Subscriber-native by design</h2>
+        <h2>Subscriber&#8209;native by design</h2>
         <p class="block-lead">Ownership and liquidity come from the canonical PositionManager through subscriber callbacks, keyed by tokenId. No caller-asserted identity.</p>
       </div>
       <div class="flows">
@@ -243,7 +226,7 @@
     <section id="demo" class="block">
       <div class="block-head">
         <span class="eyebrow mono">Live demo</span>
-        <h2>One loyalty cycle, on-chain</h2>
+        <h2>One loyalty cycle, on&#8209;chain</h2>
         <p class="block-lead">A real cycle on Base Sepolia. The pool refills from swap flow with no manual seeding.</p>
       </div>
       <ol class="steps">

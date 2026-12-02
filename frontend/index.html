@@ -86,6 +86,12 @@
       </div>
     </section>
 
+    <div class="field" aria-hidden="true">
+      <canvas></canvas>
+      <p class="field-cap mono"><span>holdfast (n.)</span> the root-like base that keeps kelp fixed to rock while the sea moves around it.</p>
+      <p class="field-hint mono">Move through it &rarr;</p>
+    </div>
+
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
         <span>Retention scoring</span><i></i><span>Partial IL compensation</span><i></i><span>Bronze / Silver / Gold</span><i></i><span>Aave V3 yield</span><i></i><span>No extra swapper fee</span><i></i>
@@ -100,6 +106,15 @@
         <h2>Mercenary capital leaves <em>exactly</em> when you need it most.</h2>
         <p class="lead">In volatile pools, LPs withdraw at the worst moment. Impermanent loss drives them out, depth collapses, and slippage spikes for everyone left behind.</p>
       </div>
+      <figure class="vol">
+        <canvas aria-hidden="true"></canvas>
+        <figcaption class="vol-read mono">
+          <span><em>Price</em> vs. LP range</span>
+          <span>Volatility multiplier <b data-mult>1.00&times;</b></span>
+          <span class="vol-state" data-state>In range</span>
+        </figcaption>
+      </figure>
+
       <div class="rule-grid">
         <article>
           <span class="mono n">A</span>
@@ -291,6 +306,7 @@
     </div>
   </footer>
 
+  <script type="module" src="immersive.js"></script>
   <script>
     // Highlight the nav link of the section in view.
     (function () {

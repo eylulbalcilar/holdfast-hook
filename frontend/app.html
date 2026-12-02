@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -19,8 +19,7 @@
         <rect x="42" y="10" width="10" height="44" rx="5" fill="currentColor"/>
         <circle cx="32" cy="32" r="6" fill="#8b7553"/>
       </svg>
-      <span class="brand-name">holdfast</span>
-      <span class="brand-tag">app</span>
+      <span>holdfast</span>
     </a>
     <div id="wallet-actions">
       <span class="net"><i></i>Base Sepolia</span>
@@ -30,37 +29,42 @@
   </header>
 
   <main>
-    <section id="bonus-pool" class="panel span-7">
-      <h2><span>(A)</span>Bonus pool</h2>
+    <div class="intro">
+      <span class="eyebrow">WETH / USDC &middot; Holdfast pool</span>
+      <h1>Your loyalty, on-chain.</h1>
+    </div>
+
+    <section id="bonus-pool" class="panel span-7 panel-hero">
+      <h2>Bonus pool</h2>
       <div id="bonus-pool-body">
         <p class="muted">Loading...</p>
       </div>
     </section>
 
     <section id="pool-state" class="panel span-5">
-      <h2><span>(B)</span>Pool state</h2>
+      <h2>Pool state</h2>
       <div id="pool-state-body">
         <p class="muted">Loading...</p>
       </div>
     </section>
 
     <section id="positions" class="panel span-12">
-      <h2><span>(C)</span>Your positions</h2>
+      <h2>Your positions</h2>
       <div id="positions-body">
         <p class="muted">Connect wallet to view positions</p>
       </div>
     </section>
 
     <section id="swap-panel" class="panel span-7 panel-ink">
-      <h2><span>(D)</span>Run a swap</h2>
+      <h2>Run a swap</h2>
       <div id="swap-body">
-        <p class="swap-copy">Two small swaps, WETH&rarr;USDC then USDC&rarr;WETH. The first leg captures fees into the bonus pool, the second keeps the price centered. <em>Two wallet confirmations.</em></p>
+        <p class="swap-copy">Two small swaps, WETH&rarr;USDC then USDC&rarr;WETH. The first leg captures fees into the bonus pool, the second keeps the price centered. Two wallet confirmations.</p>
         <button id="swap-btn" class="claim-btn">Run swap (capture) <span class="arr">&rarr;</span></button>
       </div>
     </section>
 
     <section id="tx-status" class="panel span-5">
-      <h2><span>(E)</span>Transaction</h2>
+      <h2>Transaction</h2>
       <div id="tx-status-body">
         <p class="muted">Idle</p>
       </div>

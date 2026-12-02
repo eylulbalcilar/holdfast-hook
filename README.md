@@ -1,3 +1,5 @@
+<p><img src="frontend/assets/holdfast-mark.svg" width="56" alt="Holdfast mark"></p>
+
 # Holdfast
 
 A Uniswap v4 hook that measures IL exposure, partially compensates realized impermanent loss, and compounds rewards through Aave V3.

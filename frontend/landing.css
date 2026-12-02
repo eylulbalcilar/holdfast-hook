@@ -1,13 +1,10 @@
 /* holdfast / landing
-   Palette: Black #08090C, White #FFFFFF, Earth #8A7E79, Gray #DADADA, Sky (gradient). */
+   Palette: Black #08090C, White #FFFFFF, Gray #DADADA. */
 
 :root {
   --black: #08090c;
   --white: #ffffff;
-  --earth: #8a7e79;
   --gray: #dadada;
-  --sky: linear-gradient(180deg, #284b7a 0%, #3b7bbe 36%, #ada7a3 62%, #dcb088 80%, #ec8465 100%);
-  --sky-x: linear-gradient(90deg, #284b7a 0%, #3b7bbe 30%, #ada7a3 55%, #dcb088 75%, #ec8465 100%);
 
   /* Default surface: white */
   --bg: var(--white);
@@ -21,7 +18,6 @@
 }
 
 /* Light surfaces flip the semantic tokens. */
-.on-earth { --bg: var(--earth); --fg: var(--black); --line: rgba(8, 9, 12, 0.26); --muted: rgba(8, 9, 12, 0.68); }
 .on-gray  { --bg: var(--gray);  --fg: var(--black); --line: rgba(8, 9, 12, 0.16); --muted: rgba(8, 9, 12, 0.6); }
 .on-white { --bg: var(--white); --fg: var(--black); --line: rgba(8, 9, 12, 0.14); --muted: rgba(8, 9, 12, 0.58); }
 
@@ -42,7 +38,7 @@ section, footer, .ticker { background: var(--bg); color: var(--fg); }
 a { color: inherit; text-decoration: none; }
 em { font-style: italic; font-weight: 300; }
 .mono, code { font-family: var(--mono); }
-::selection { background: #3b7bbe; color: var(--white); }
+::selection { background: var(--black); color: var(--white); }
 
 .cols {
   display: grid;
@@ -67,7 +63,7 @@ em { font-style: italic; font-weight: 300; }
 .btn .arr { transition: transform 0.2s; }
 .btn:hover .arr { transform: translateX(3px); }
 .btn-ink { background: var(--fg); color: var(--bg); }
-.btn-ink:hover { background: var(--sky-x); color: var(--black); border-color: transparent; }
+.btn-ink:hover { background: transparent; color: var(--fg); }
 .btn-line { background: transparent; color: var(--fg); }
 .btn-line:hover { background: var(--fg); color: var(--bg); }
 .btn-lg { font-size: 1rem; padding: 0.95em 1.5em; }
@@ -126,7 +122,7 @@ em { font-style: italic; font-weight: 300; }
   display: inline-block;
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: #ec8465;
+  background: currentColor;
   margin-right: 6px;
   animation: pulse 1.8s ease-in-out infinite;
 }
@@ -154,13 +150,7 @@ em { font-style: italic; font-weight: 300; }
   line-height: 0.92;
   letter-spacing: -0.055em;
 }
-.hero-title em {
-  background: var(--sky-x);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.06em;
-}
+
 
 .hero-foot {
   grid-column: 1 / 13;
@@ -179,7 +169,7 @@ em { font-style: italic; font-weight: 300; }
 .specs dd { font-weight: 500; }
 
 /* ---------- Ticker ---------- */
-.ticker { background: var(--sky-x); color: var(--black); overflow: hidden; }
+.ticker { background: var(--white); color: var(--black); overflow: hidden; border-block: 1px solid var(--black); }
 .ticker-track {
   display: flex;
   align-items: center;
@@ -237,12 +227,7 @@ code.inline { font-size: 0.85em; padding: 0.05em 0.35em; border: 1px solid var(-
   border-bottom: 1px solid var(--line);
 }
 .row-n { font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 300; line-height: 0.85; letter-spacing: -0.05em; }
-.row:hover .row-n {
-  background: var(--sky);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+
 .row h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; }
 .row-body p { color: var(--muted); max-width: 52ch; }
 .formula {
@@ -300,7 +285,6 @@ code.inline { font-size: 0.85em; padding: 0.05em 0.35em; border: 1px solid var(-
 .flow-row small { font-size: 0.6875rem; color: var(--muted); letter-spacing: 0; }
 .flow-row li.hl { background: var(--black); color: var(--white); }
 .flow-row li.hl small { color: rgba(255, 255, 255, 0.6); }
-.flow-row li.hl::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--sky-x); }
 
 /* Demo */
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--fg); }
@@ -345,12 +329,7 @@ code.inline { font-size: 0.85em; padding: 0.05em 0.35em; border: 1px solid var(-
   padding: 0.12em 0 0.06em;
   white-space: nowrap;
 }
-.footer-word span {
-  background: var(--sky);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+
 .footer-mark { width: 0.72em; height: 0.72em; flex: none; }
 
 /* ---------- Responsive ---------- */
@@ -399,3 +378,6 @@ code.inline { font-size: 0.85em; padding: 0.05em 0.35em; border: 1px solid var(-
   html { scroll-behavior: auto; }
   .ticker-track, .live::before { animation: none; }
 }
+
+/* Two white sections in a row get a hairline between them. */
+.section:not(.on-gray) + .section:not(.on-gray) { border-top: 1px solid var(--line); }

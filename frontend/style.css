@@ -9,10 +9,10 @@
   --gray: #dadada;
   --sky: linear-gradient(180deg, #284b7a 0%, #3b7bbe 36%, #ada7a3 62%, #dcb088 80%, #ec8465 100%);
   --sky-x: linear-gradient(90deg, #284b7a 0%, #3b7bbe 30%, #ada7a3 55%, #dcb088 75%, #ec8465 100%);
-  --ink: var(--white);
-  --paper: var(--black);
-  --line: rgba(255, 255, 255, 0.14);
-  --muted: rgba(255, 255, 255, 0.58);
+  --ink: var(--black);
+  --paper: var(--white);
+  --line: rgba(8, 9, 12, 0.14);
+  --muted: rgba(8, 9, 12, 0.58);
   --gutter: clamp(16px, 3vw, 40px);
   --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
@@ -45,7 +45,7 @@ em { font-style: italic; font-weight: 300; }
   justify-content: space-between;
   gap: 16px;
   padding: 14px var(--gutter);
-  background: rgba(8, 9, 12, 0.8);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);

@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="landing.css" />
 </head>
 <body>
@@ -19,229 +19,155 @@
       <rect x="42" y="10" width="10" height="44" rx="5" fill="currentColor"/>
       <circle cx="32" cy="32" r="6" fill="#8b7553"/>
     </symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 15c3 0 3-6 6-6s3 6 6 6 3-6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 19h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="7" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.8v6.4l5.2-3.2z" fill="currentColor"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10.2A6 6 0 0 1 18 10.8C18 15.6 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-    <symbol id="i-toggle" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="9.2" width="6" height="5.6" rx="1.6" fill="currentColor"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-score" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 7.8-7 9.5-4-1.7-7-5.1-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-yield" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.3 5.6-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.6 2.6 5.6 2.9 5.6 2.9a4.3 4.3 0 0 0-.1 3.2 4.6 4.6 0 0 0-1.3 3.2c0 4.6 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
-  <!-- Top bar -->
-  <header class="top">
-    <a class="brand" href="#top" aria-label="Holdfast home">
-      <svg class="brand-mark"><use href="#mark"/></svg>
-      <span>holdfast</span>
-    </a>
-    <div class="top-right">
-      <a class="top-link" href="https://github.com/eylulbalcilar/holdfast-hook/blob/main/docs/DESIGN.md" target="_blank" rel="noopener">Design doc</a>
-      <a class="top-link" href="https://github.com/eylulbalcilar/holdfast-hook" target="_blank" rel="noopener">GitHub</a>
-      <a class="pill" href="./app.html">Launch app <svg><use href="#i-arrow"/></svg></a>
+  <header class="hd">
+    <a class="logo" href="#top" aria-label="Holdfast home"><svg><use href="#mark"/></svg>holdfast</a>
+    <nav class="hd-nav" aria-label="Sections">
+      <a href="#loop">Loop</a>
+      <a href="#tiers">Tiers</a>
+      <a href="#cycle">Cycle</a>
+      <a href="#specs">Specs</a>
+    </nav>
+    <div class="hd-r">
+      <a class="circ" href="https://github.com/eylulbalcilar/holdfast-hook" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#github"/></svg></a>
+      <a class="slant" href="./app.html"><span>Launch app</span></a>
     </div>
   </header>
 
-  <!-- Dock -->
-  <nav class="dock" aria-label="Sections">
-    <a href="#top" data-label="Overview" aria-label="Overview"><svg><use href="#i-home"/></svg></a>
-    <a href="#hold" data-label="Hold or exit" aria-label="Hold or exit"><svg><use href="#i-toggle"/></svg></a>
-    <a href="#why" data-label="Why" aria-label="Why"><svg><use href="#i-wave"/></svg></a>
-    <a href="#how" data-label="Mechanism" aria-label="Mechanism"><svg><use href="#i-gear"/></svg></a>
-    <a href="#tiers" data-label="Tiers" aria-label="Tiers"><svg><use href="#i-layers"/></svg></a>
-    <a href="#architecture" data-label="Architecture" aria-label="Architecture"><svg><use href="#i-flow"/></svg></a>
-    <a href="#demo" data-label="Live demo" aria-label="Live demo"><svg><use href="#i-play"/></svg></a>
-    <a href="#deploy" data-label="Contracts" aria-label="Contracts"><svg><use href="#i-pin"/></svg></a>
-    <span class="dock-sep" aria-hidden="true"></span>
-    <a class="dock-cta" href="./app.html" data-label="Launch app" aria-label="Launch app"><svg><use href="#mark"/></svg></a>
-  </nav>
-
   <main id="top">
-    <!-- HERO: liquidity landscape -->
+    <!-- HERO -->
     <section class="hero">
-      <canvas class="terrain" aria-hidden="true"></canvas>
+      <p class="meta m-tl">Uniswap v4 hook<br>Loyalty layer</p>
+      <p class="meta m-tr">For volatile pools<br>Live on Base Sepolia</p>
 
-      <div class="hero-legend mono" aria-hidden="true">
-        <span><i class="lg-you"></i>Your position</span>
-        <span><i class="lg-lp"></i>Other LPs</span>
-        <span><i class="lg-px"></i>Price path</span>
-        <span class="lg-read">Vol <b data-t="vol">1.00&times;</b> &middot; LPs in pool <b data-t="depth">-</b></span>
+      <div class="hero-word" aria-hidden="true">holdfast</div>
+
+      <div class="stage">
+        <img class="obj" src="assets/tiers/gold.svg" width="800" height="800" alt="Holdfast Gold tier badge" />
+        <svg class="leads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="50,46.5 64,20 132,20" />
+          <polyline points="86,55 98,66 132,66" />
+          <polyline points="38,33 26,12 -32,12" />
+          <polyline points="11,93 -2,82 -32,82" />
+        </svg>
+        <i class="pin" style="left:50%;top:46.5%"></i>
+        <i class="pin" style="left:86%;top:55%"></i>
+        <i class="pin" style="left:38%;top:33%"></i>
+        <i class="pin" style="left:11%;top:93%"></i>
+        <p class="tag t-1"><b>Metal = tier</b><span>Bronze, Silver or Gold, set by score and tenure</span></p>
+        <p class="tag t-2"><b>Tenure rings</b><span>Gold holds through 100,000 blocks</span></p>
+        <p class="tag t-3"><b>Subscriber identity</b><span>One tokenId, one owner, from PositionManager</span></p>
+        <p class="tag t-4"><b>Tier arm</b><span>70% of the bonus pool, Gold takes 40%</span></p>
       </div>
 
-      <div class="hero-copy">
-        <span class="tag mono">Uniswap v4 hook &middot; Base Sepolia</span>
-        <h1>Liquidity that holds<br>through volatility.</h1>
-        <p>Holdfast scores how long LPs stay, partially covers realized impermanent loss and pays loyal liquidity from a bonus pool that compounds on Aave.</p>
-        <div class="hero-cta">
-          <a class="btn btn-ink" href="./app.html">Launch app <svg><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-soft" href="#how">How it works</a>
+      <p class="meta m-bl">Scroll</p>
+      <p class="meta m-br">&copy; 2026</p>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro">
+      <p class="intro-big">Holdfast is a Uniswap v4 hook that pays liquidity providers for staying when volatility makes everyone else leave.</p>
+      <p class="intro-small">It scores how long a position holds, partially covers realized impermanent loss, and pays loyal LPs from a bonus pool funded by the pool&rsquo;s own fees and compounded on Aave.</p>
+      <a class="slant slant-lg" href="./app.html"><span>Launch app</span></a>
+    </section>
+
+    <!-- LOOP MOSAIC -->
+    <section id="loop" class="loop">
+      <div class="loop-head">
+        <p class="meta">The loop</p>
+        <h2>Explore the four parts<br>of the hook</h2>
+        <p class="meta right">Inside one contract</p>
+      </div>
+      <div class="mosaic">
+        <a class="cell c-score" href="#specs">
+          <span class="cell-k">01</span>
+          <svg class="viz" viewBox="0 0 120 80" aria-hidden="true">
+            <path d="M8 72h104" />
+            <rect x="14" y="52" width="10" height="20" /><rect x="32" y="40" width="10" height="32" /><rect x="50" y="30" width="10" height="42" />
+            <rect x="68" y="22" width="10" height="50" /><rect x="86" y="12" width="10" height="60" class="hl" />
+          </svg>
+          <span class="cell-t">Retention scoring</span>
+          <span class="cell-s">share &times; blocks &times; volatility</span>
+        </a>
+        <a class="cell c-tier" href="#tiers">
+          <span class="cell-k">02</span>
+          <img src="assets/tiers/silver.svg" width="800" height="800" alt="" loading="lazy" />
+          <span class="cell-t">Tier badges</span>
+          <span class="cell-s">Bronze, Silver, Gold</span>
+        </a>
+        <a class="cell c-il" href="#specs">
+          <span class="cell-k">03</span>
+          <svg class="viz" viewBox="0 0 120 80" aria-hidden="true">
+            <path d="M8 14h104" class="soft" />
+            <path d="M8 40 C 30 22, 46 14, 60 14 S 92 22, 112 40" />
+            <path d="M60 14v58" class="soft" />
+          </svg>
+          <span class="cell-t">Partial IL compensation</span>
+          <span class="cell-s">realized at claim, Solady lnWad</span>
+        </a>
+        <a class="cell c-yield" href="#specs">
+          <span class="cell-k">04</span>
+          <svg class="viz" viewBox="0 0 120 80" aria-hidden="true">
+            <circle cx="60" cy="40" r="26" />
+            <circle cx="60" cy="40" r="16" class="soft" />
+            <path d="M86 40a26 26 0 0 1-8 18.6" class="hl-stroke" />
+          </svg>
+          <span class="cell-t">Aave V3 yield</span>
+          <span class="cell-s">idle pool held as aUSDC</span>
+        </a>
+        <div class="cell c-note">
+          <p>15% of the existing pool fee goes to the bonus pool. Swappers pay nothing extra.</p>
+          <a class="slant" href="#specs"><span>All specs</span></a>
         </div>
-        <p class="hero-hint mono" aria-hidden="true">Move your cursor fast across the landscape to stir the market.</p>
-      </div>
-
-      <div class="hero-word" aria-hidden="true">holdfast<sup>&reg;</sup></div>
-    </section>
-
-    <!-- STATEMENT -->
-    <section class="statement">
-      <span class="eyebrow mono">About</span>
-      <p class="lit" data-lit>Volatile pools lose their liquidity exactly when they need it most. Holdfast moves the incentive inside the hook itself, with no external token and no lockup. It measures loyalty, scores it, and pays for it from the pool&rsquo;s own fees.</p>
-    </section>
-
-    <!-- HOLD OR EXIT -->
-    <section id="hold" class="hold">
-      <div class="hold-copy">
-        <span class="eyebrow mono">Hold or exit</span>
-        <h2>One switch decides who gets paid.</h2>
-        <p>Stay subscribed and your score, tenure and tier stay assembled. Exit and they scatter, the same way mercenary liquidity does. Flip it and see.</p>
-        <dl class="hold-read">
-          <div><dt class="mono">Score</dt><dd data-h="score">0</dd></div>
-          <div><dt class="mono">Blocks held</dt><dd data-h="tenure">0</dd></div>
-          <div><dt class="mono">Tier</dt><dd data-h="tier">None</dd></div>
-        </dl>
-      </div>
-      <div class="hold-stage">
-        <canvas class="pixels" aria-hidden="true"></canvas>
-        <button class="toggle is-on" type="button" role="switch" aria-checked="true" aria-label="Hold position">
-          <span class="toggle-t mono" data-off>Exit</span>
-          <span class="toggle-knob" aria-hidden="true"></span>
-          <span class="toggle-t mono" data-on>Hold</span>
-        </button>
       </div>
     </section>
 
-    <!-- WHY -->
-    <section id="why" class="block">
-      <div class="block-head">
-        <span class="eyebrow mono">The problem</span>
-        <h2>Mercenary capital leaves when you need it most</h2>
+    <!-- SHOUT -->
+    <section class="shout" aria-label="We hold your liquidity in place">
+      <div class="sh-row sh-1"><span>We hold</span>
+        <div class="sh-aside">
+          <p>Mercenary capital leaves when IL bites and depth collapses. Holdfast makes staying the better trade.</p>
+          <a class="slant" href="./app.html"><span>Let&rsquo;s hold</span></a>
+        </div>
       </div>
-      <div class="lines">
-        <article class="line">
-          <span class="line-k mono">01 &mdash; Exit</span>
-          <h3>IL drives exits</h3>
-          <p>When price moves, LPs realize impermanent loss. The rational move is to flee high-volatility pools, the very pools that need depth.</p>
-        </article>
-        <article class="line">
-          <span class="line-k mono">02 &mdash; Depth</span>
-          <h3>Depth collapses</h3>
-          <p>As liquidity leaves, the remaining LPs face wider spreads and worse fills. Volatility and thin books feed each other.</p>
-        </article>
-        <article class="line">
-          <span class="line-k mono">03 &mdash; Incentives</span>
-          <h3>Incentives are bolted on</h3>
-          <p>Liquidity mining and ve-tokenomics patch this with emitted tokens and lockups, from outside the AMM.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- HOW -->
-    <section id="how" class="block">
-      <div class="block-head">
-        <span class="eyebrow mono">Mechanism</span>
-        <h2>Four parts, one loyalty loop</h2>
-        <p class="block-lead">One contract is both a Uniswap v4 <code>BaseHook</code> and a PositionManager <code>ISubscriber</code>. Everything below happens inside it.</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <div class="card-art"><svg><use href="#i-score"/></svg></div>
-          <span class="ctag mono">&lt;score&gt;</span>
-          <h3>Retention scoring</h3>
-          <p>Each position accrues score from liquidity share, tenure in blocks and pool volatility. Staying power counts, not just size.</p>
-          <span class="ctag mono">&lt;/score&gt;</span>
-        </article>
-        <article class="card">
-          <div class="card-art"><svg><use href="#i-shield"/></svg></div>
-          <span class="ctag mono">&lt;il&gt;</span>
-          <h3>Partial IL compensation</h3>
-          <p>Realized IL is computed at claim time with log-return math (Solady <code>lnWad</code>) and part of it is paid from the bonus pool. Partial, not a hedge.</p>
-          <span class="ctag mono">&lt;/il&gt;</span>
-        </article>
-        <article class="card card-ink">
-          <div class="card-art"><svg><use href="#i-layers"/></svg></div>
-          <span class="ctag mono">&lt;tier&gt;</span>
-          <h3>Tier badges</h3>
-          <p>Bronze, Silver and Gold need a score threshold and a minimum tenure. The dual rule filters capital that arrives and leaves quickly.</p>
-          <span class="ctag mono">&lt;/tier&gt;</span>
-        </article>
-        <article class="card">
-          <div class="card-art"><svg><use href="#i-yield"/></svg></div>
-          <span class="ctag mono">&lt;yield&gt;</span>
-          <h3>Aave V3 compounding</h3>
-          <p>Idle bonus pool USDC is supplied to Aave V3 as aUSDC, so the reward pool earns yield while it waits to be claimed.</p>
-          <span class="ctag mono">&lt;/yield&gt;</span>
-        </article>
-      </div>
-      <div class="tiles">
-        <article class="tile tile-ink">
-          <header class="mono"><span>holdfast</span><span>Fee capture</span></header>
-          <h4>15% of pool fees</h4>
-          <p>Redirected from the existing pool fee into the bonus pool.</p>
-          <svg><use href="#i-wave"/></svg>
-        </article>
-        <article class="tile">
-          <header class="mono"><span>holdfast</span><span>Swappers</span></header>
-          <h4>0 bps extra</h4>
-          <p>Swap costs stay exactly what the pool already charges.</p>
-          <svg><use href="#i-arrow"/></svg>
-        </article>
-        <article class="tile tile-khaki">
-          <header class="mono"><span>holdfast</span><span>Volatility</span></header>
-          <h4>1.0 to 1.5&times; capture</h4>
-          <p>The share scales up when the pool needs loyal depth most.</p>
-          <svg><use href="#i-score"/></svg>
-        </article>
-        <article class="tile">
-          <header class="mono"><span>holdfast</span><span>Tested</span></header>
-          <h4>138 + 8 tests</h4>
-          <p>Unit tests plus fork tests against Base mainnet Aave V3.</p>
-          <svg><use href="#i-shield"/></svg>
-        </article>
-      </div>
+      <div class="sh-row sh-2"><svg><use href="#arrow"/></svg><span>your</span></div>
+      <div class="sh-row sh-3"><span>liquidity</span></div>
+      <div class="sh-row sh-4"><span>in place</span></div>
     </section>
 
     <!-- TIERS -->
-    <section id="tiers" class="block">
-      <div class="block-head">
-        <span class="eyebrow mono">Tiers</span>
-        <h2>Earned, not bought</h2>
-        <p class="block-lead">The bonus pool splits 70% across tiers and 30% across realized IL. Within a tier, shares are pro-rata by score. Each tier is an on-chain ERC-721.</p>
-      </div>
-      <div class="tiers">
-        <article class="tier">
-          <figure class="tier-art">
-            <img loading="lazy" alt="Holdfast Bronze badge" src="assets/tiers/bronze.svg" width="800" height="800" />
-          </figure>
-          <div class="tier-body">
-            <span class="mono">T1</span>
-            <h3>Bronze</h3>
-            <p><b>25%</b> of the tier arm</p>
-          </div>
-        </article>
-        <article class="tier">
-          <figure class="tier-art">
-            <img loading="lazy" alt="Holdfast Silver badge" src="assets/tiers/silver.svg" width="800" height="800" />
-          </figure>
-          <div class="tier-body">
-            <span class="mono">T2</span>
-            <h3>Silver</h3>
-            <p><b>35%</b> of the tier arm</p>
-          </div>
-        </article>
-        <article class="tier">
-          <figure class="tier-art">
-            <img loading="lazy" alt="Holdfast Gold badge" src="assets/tiers/gold.svg" width="800" height="800" />
-          </figure>
-          <div class="tier-body">
-            <span class="mono">T3</span>
-            <h3>Gold</h3>
-            <p><b>40%</b> of the tier arm</p>
-          </div>
-        </article>
+    <section id="tiers" class="tiers">
+      <h2 class="tiers-h">Find your tier and take<br>your share to the next level</h2>
+      <div class="tiers-grid">
+        <div class="tiers-num"><span>03</span><small>tiers</small></div>
+        <div class="tiers-list">
+          <p class="meta">Our tiers</p>
+          <a class="trow" href="./app.html">
+            <img src="assets/tiers/bronze.svg" width="800" height="800" alt="" loading="lazy" />
+            <span class="tn">Bronze</span>
+            <span class="tq">Score 10 &middot; 1,000 blocks</span>
+            <span class="tp">25%</span>
+            <svg><use href="#arrow"/></svg>
+          </a>
+          <a class="trow" href="./app.html">
+            <img src="assets/tiers/silver.svg" width="800" height="800" alt="" loading="lazy" />
+            <span class="tn">Silver</span>
+            <span class="tq">Score 100 &middot; 10,000 blocks</span>
+            <span class="tp">35%</span>
+            <svg><use href="#arrow"/></svg>
+          </a>
+          <a class="trow" href="./app.html">
+            <img src="assets/tiers/gold.svg" width="800" height="800" alt="" loading="lazy" />
+            <span class="tn">Gold</span>
+            <span class="tq">Score 1,000 &middot; 100,000 blocks</span>
+            <span class="tp">40%</span>
+            <svg><use href="#arrow"/></svg>
+          </a>
+          <p class="tiers-note">Shares are of the 70% tier arm, split pro-rata by score inside each tier. Both thresholds must be met.</p>
+        </div>
       </div>
     </section>
 
@@ -262,110 +188,72 @@
       <p class="dial-copy">Every part of the loop turns around one thing: <em>staying in the pool</em> while it is hard to.</p>
     </section>
 
-    <!-- ARCHITECTURE -->
-    <section id="architecture" class="block">
-      <div class="block-head">
-        <span class="eyebrow mono">Architecture</span>
-        <h2>Subscriber&#8209;native by design</h2>
-        <p class="block-lead">Ownership and liquidity come from the canonical PositionManager through subscriber callbacks, keyed by tokenId. No caller-asserted identity.</p>
-      </div>
-      <div class="flows">
-        <div class="flow">
-          <span class="flow-k mono">Swap path</span>
-          <ol>
-            <li>Swap on pool</li>
-            <li class="hl">afterSwap<small>capture 15% of USDC delta</small></li>
-            <li>YieldRouter</li>
-            <li>Aave V3<small>aUSDC</small></li>
-          </ol>
+    <!-- CYCLE -->
+    <section id="cycle" class="cycle">
+      <h2>One loyalty cycle</h2>
+      <p class="cycle-sub">A real cycle on Base Sepolia, position #24915. The pool refills from swap flow with no manual seeding.</p>
+      <div class="gantt-wrap">
+      <div class="gantt" role="list">
+        <div class="g-axis" aria-hidden="true">
+          <span>Subscribe</span><span>Score</span><span>Bronze</span><span>Silver</span><span>Swaps</span><span>Aave</span><span class="now">Claim</span><span>Next</span>
         </div>
-        <div class="flow">
-          <span class="flow-k mono">Subscriber path</span>
-          <ol>
-            <li>PositionManager<small>mint, modify, burn</small></li>
-            <li>Subscriber callbacks<small>keyed by tokenId</small></li>
-            <li class="hl">Holdfast hook<small>score, tier, claim</small></li>
-          </ol>
+        <div class="g-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="g-row" role="listitem" style="--s:0;--e:3.4">
+          <div class="bar b-line"><span>1. Accrue</span><em>score builds</em></div>
+          <p>Score grows from liquidity share, tenure and volatility on every block in range.</p>
+        </div>
+        <div class="g-row" role="listitem" style="--s:2;--e:4.2">
+          <div class="bar b-mid"><span>2. Reach tier</span><em>Silver</em></div>
+          <p>Score and tenure thresholds met, a Silver badge is minted.</p>
+        </div>
+        <div class="g-row" role="listitem" style="--s:1.2;--e:6.2">
+          <div class="bar b-soft"><span>3. Capture</span><em>15% &times; vol</em></div>
+          <p>WETH&rarr;USDC swaps send part of the fee to Aave. aUSDC grew from 0 to ~0.20.</p>
+        </div>
+        <div class="g-row" role="listitem" style="--s:5.6;--e:8">
+          <div class="bar b-ink"><span>4. Claim</span><em>~24.5%</em></div>
+          <p>Sole Silver member: 70% tier arm &times; 35% Silver share.</p>
         </div>
       </div>
-    </section>
-
-    <!-- DEMO -->
-    <section id="demo" class="block">
-      <div class="block-head">
-        <span class="eyebrow mono">Live demo</span>
-        <h2>One loyalty cycle, on&#8209;chain</h2>
-        <p class="block-lead">A real cycle on Base Sepolia. The pool refills from swap flow with no manual seeding.</p>
-      </div>
-      <ol class="steps">
-        <li>
-          <span class="mono">01</span>
-          <h3>Accrue</h3>
-          <p>A subscribed position accrues score from liquidity share, tenure and volatility as swaps move through the pool.</p>
-        </li>
-        <li>
-          <span class="mono">02</span>
-          <h3>Reach tier</h3>
-          <p>Position <code>#24915</code> met the score and tenure thresholds and was minted a Silver badge.</p>
-        </li>
-        <li>
-          <span class="mono">03</span>
-          <h3>Capture</h3>
-          <p>WETH&rarr;USDC swaps redirected 15% of the USDC delta, scaled by volatility, into Aave. Router aUSDC grew from 0 to ~0.20.</p>
-        </li>
-        <li>
-          <span class="mono">04</span>
-          <h3>Claim</h3>
-          <p>As the only Silver member, the position claims about <b>24.5%</b> of the pool: 70% tier arm &times; 35% Silver share.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- DEPLOY -->
-    <section id="deploy" class="block">
-      <div class="block-head">
-        <span class="eyebrow mono">Contracts</span>
-        <h2>Live on Base Sepolia</h2>
-      </div>
-      <div class="addrs">
-        <a href="https://sepolia.basescan.org/address/0xAbCada5D4ca9CD87E74F6ED3daA3974ad39d90c4" target="_blank" rel="noopener">
-          <span>HoldfastHook</span><code>0xAbCada5D4ca9CD87E74F6ED3daA3974ad39d90c4</code><svg><use href="#i-arrow"/></svg>
-        </a>
-        <a href="https://sepolia.basescan.org/address/0x4D54F634Dc5461866d174825fCAaFD8481Fe6EC7" target="_blank" rel="noopener">
-          <span>HoldfastNFT</span><code>0x4D54F634Dc5461866d174825fCAaFD8481Fe6EC7</code><svg><use href="#i-arrow"/></svg>
-        </a>
-        <a href="https://sepolia.basescan.org/address/0xa24cbe3667fCAa4C3a53efB045b7bb5c5C698f57" target="_blank" rel="noopener">
-          <span>YieldRouter</span><code>0xa24cbe3667fCAa4C3a53efB045b7bb5c5C698f57</code><svg><use href="#i-arrow"/></svg>
-        </a>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta cta-pattern">
-      <a href="./app.html">Start holding <svg><use href="#i-arrow"/></svg></a>
+    <!-- SPECS -->
+    <section id="specs" class="specs">
+      <div class="specs-l">
+        <h2>Tech specs</h2>
+        <p>One contract is both a Uniswap v4 BaseHook and a PositionManager ISubscriber.</p>
+        <a class="slant" href="https://github.com/eylulbalcilar/holdfast-hook/blob/main/docs/DESIGN.md" target="_blank" rel="noopener"><span>Design doc</span></a>
+      </div>
+      <dl class="specs-t">
+        <div><dt>Hook</dt><dd>BaseHook + ISubscriber</dd></div>
+        <div><dt>Hook calls</dt><dd>afterInitialize, beforeSwap, afterSwap</dd></div>
+        <div><dt>Subscriber calls</dt><dd>subscribe, modify liquidity, burn, unsubscribe</dd></div>
+        <div><dt>Identity</dt><dd>PositionManager tokenId</dd></div>
+        <div><dt>Fee capture</dt><dd>15% of pool fee &times; 1.0&ndash;1.5 volatility</dd></div>
+        <div><dt>Swapper cost</dt><dd>+0 bps</dd></div>
+        <div><dt>Bonus split</dt><dd>70% tier arm &middot; 30% realized IL arm</dd></div>
+        <div><dt>IL math</dt><dd>Log returns, Solady lnWad, at claim</dd></div>
+        <div><dt>Yield</dt><dd>Aave V3, held as aUSDC</dd></div>
+        <div><dt>Tests</dt><dd>138 unit &middot; 8 Base fork</dd></div>
+        <div class="addr"><dt>HoldfastHook</dt><dd><a href="https://sepolia.basescan.org/address/0xAbCada5D4ca9CD87E74F6ED3daA3974ad39d90c4" target="_blank" rel="noopener">0xAbCa&hellip;90c4 <svg><use href="#arrow"/></svg></a></dd></div>
+        <div class="addr"><dt>HoldfastNFT</dt><dd><a href="https://sepolia.basescan.org/address/0x4D54F634Dc5461866d174825fCAaFD8481Fe6EC7" target="_blank" rel="noopener">0x4D54&hellip;6EC7 <svg><use href="#arrow"/></svg></a></dd></div>
+        <div class="addr"><dt>YieldRouter</dt><dd><a href="https://sepolia.basescan.org/address/0xa24cbe3667fCAa4C3a53efB045b7bb5c5C698f57" target="_blank" rel="noopener">0xa24c&hellip;8f57 <svg><use href="#arrow"/></svg></a></dd></div>
+      </dl>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="foot-brand">
-      <span class="brand"><svg class="brand-mark"><use href="#mark"/></svg><span>holdfast</span></span>
-      <p>A Uniswap v4 hook that rewards loyal liquidity. Built for UHI9.</p>
+  <footer class="ft">
+    <div class="ft-row">
+      <p class="meta">Built for UHI9 &middot; Base Sepolia, testnet only</p>
+      <nav>
+        <a href="./app.html">Launch app</a>
+        <a href="https://github.com/eylulbalcilar/holdfast-hook" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/eylulbalcilar/holdfast-hook/blob/main/docs/DESIGN.md" target="_blank" rel="noopener">Design doc</a>
+      </nav>
+      <p class="meta right">Partial IL compensation, not a full hedge. Unaudited.</p>
     </div>
-    <div class="foot-col">
-      <span class="mono">Project</span>
-      <a href="./app.html">Launch app</a>
-      <a href="https://github.com/eylulbalcilar/holdfast-hook/blob/main/docs/DESIGN.md" target="_blank" rel="noopener">Design doc</a>
-      <a href="https://github.com/eylulbalcilar/holdfast-hook" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <div class="foot-col">
-      <span class="mono">Network</span>
-      <span>Base Sepolia</span>
-      <span>Testnet only</span>
-    </div>
-    <div class="foot-col">
-      <span class="mono">Note</span>
-      <span>Partial IL compensation, not a full hedge. Contracts are unaudited.</span>
-    </div>
+    <div class="ft-word" aria-hidden="true">holdfast</div>
   </footer>
 
   <script type="module" src="motion.js"></script>

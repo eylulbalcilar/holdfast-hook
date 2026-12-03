@@ -1,6 +1,5 @@
 // holdfast / landing motion
-// Header state, a gentle tilt on the hero badge, the loop dial turning with scroll, and
-// scroll reveals. Everything is decorative; the page reads fine without it.
+// Header state, the loop dial turning with scroll, and scroll reveals. Everything is decorative; the page reads fine without it.
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -12,29 +11,8 @@ function header() {
   on();
 }
 
-// The badge leans a few degrees toward the cursor, like turning a product in your hand.
-function tilt() {
-  const hero = document.querySelector(".hero");
-  const obj = document.querySelector(".obj");
-  if (!hero || !obj || reduce) return;
-  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-  const loop = () => {
-    cx += (tx - cx) * 0.08;
-    cy += (ty - cy) * 0.08;
-    obj.style.transform = `rotateX(${cy.toFixed(2)}deg) rotateY(${cx.toFixed(2)}deg)`;
-    raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.01 ? requestAnimationFrame(loop) : 0;
-  };
-  hero.addEventListener("pointermove", (e) => {
-    const r = hero.getBoundingClientRect();
-    tx = ((e.clientX - r.left) / r.width - 0.5) * 12;
-    ty = -((e.clientY - r.top) / r.height - 0.5) * 10;
-    if (!raf) raf = requestAnimationFrame(loop);
-  }, { passive: true });
-  hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); });
-}
-
 function dial() {
-  const band = document.querySelector(".dial-band");
+  const band = document.querySelector(".dial");
   if (!band) return;
   const rot = band.querySelector(".dial-rot");
   const ticks = band.querySelector(".dial-ticks");
@@ -62,7 +40,7 @@ function dial() {
 
 function reveal() {
   if (reduce || !("IntersectionObserver" in window)) return;
-  const sel = ".intro > *, .loop-head h2, .cell, .sh-row, .tiers-h, .tiers-num, .trow, .dial, .dial-copy, .cycle h2, .g-row, .specs-l > *, .specs-t > div";
+  const sel = "main h2, .sub, .cmp-col, .steps li, .flow li, .tier, .proof-list li, .addr, .end .btn";
   const els = Array.from(document.querySelectorAll(sel));
   els.forEach((el) => {
     const group = Array.from(el.parentElement.children).filter((x) => x.matches(sel));
@@ -78,6 +56,5 @@ function reveal() {
 }
 
 header();
-tilt();
 dial();
 reveal();

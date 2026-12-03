@@ -1,62 +1,51 @@
 // holdfast / landing motion
-// Hero: liquidity depth drawn as mint dot-matrix bars rising from the bottom, taller at the edges
-// so the centre stays clear for the headline. The bars drift slowly like depth moving with price.
-// Also the loop dial turning with scroll, and scroll reveals.
+// Feature tabs, the reasons card stack, the loop dial turning with scroll, and scroll reveals.
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DPR = Math.min(window.devicePixelRatio || 1, 2);
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 
-function depth() {
-  const canvas = document.getElementById("depth");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  let W = 0, H = 0, cell = 8, visible = true;
-
-  const size = () => {
-    const r = canvas.getBoundingClientRect();
-    W = r.width; H = r.height;
-    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    cell = W < 700 ? 7 : 8;
+function tabs() {
+  const btns = Array.from(document.querySelectorAll(".tabs button"));
+  const panes = Array.from(document.querySelectorAll(".pane"));
+  const bar = document.querySelector(".glow-bar i");
+  const label = document.querySelector(".glow span:first-child");
+  const val = document.querySelector(".glow-v");
+  const GLOW = [
+    { l: "Score", w: 62, v: "62% to Gold" },
+    { l: "Tier", w: 66, v: "Silver, 2 of 3" },
+    { l: "Capture", w: 45, v: "15% × 1.27" },
+    { l: "IL arm", w: 30, v: "30% of the pool" },
+  ];
+  const show = (i) => {
+    btns.forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
+    panes.forEach((p, j) => p.classList.toggle("is-on", i === j));
+    if (bar) bar.style.width = GLOW[i].w + "%";
+    if (label) label.textContent = GLOW[i].l;
+    if (val) val.textContent = GLOW[i].v;
   };
+  btns.forEach((b, i) => b.addEventListener("click", () => show(i)));
+}
 
-  const draw = (t) => {
-    ctx.clearRect(0, 0, W, H);
-    const cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
-    const dot = cell * 0.42;
-    for (let c = 0; c < cols; c++) {
-      const x = c / cols;
-      const edge = Math.abs(x - 0.5) * 2;
-      const wave = 0.5 + 0.5 * Math.sin(x * 9 + t * 0.6) * Math.sin(x * 3.3 - t * 0.35);
-      const h = H * (0.08 + 0.5 * Math.pow(edge, 1.7) + 0.07 * wave);
-      const n = Math.floor(h / cell);
-      for (let i = 0; i < n; i++) {
-        const rel = i / Math.max(1, n);
-        const thr = BAYER[(c % 4) + (i % 4) * 4];
-        if (thr > 1 - rel * 0.92) continue;
-        ctx.globalAlpha = 0.3 + 0.7 * (1 - rel);
-        ctx.fillStyle = "#35d69d";
-        ctx.fillRect(c * cell + (cell - dot) / 2, H - (i + 1) * cell + (cell - dot) / 2, dot, dot);
-      }
-    }
-    // faint matrix texture
-    ctx.globalAlpha = 0.05;
-    ctx.fillStyle = "#f5f7f8";
-    for (let c = 0; c < cols; c += 2) for (let r = 0; r < rows; r += 2) ctx.fillRect(c * cell + cell / 2 - 0.5, r * cell + cell / 2 - 0.5, 1, 1);
-    ctx.globalAlpha = 1;
+function stack() {
+  const cards = Array.from(document.querySelectorAll(".scard"));
+  const out = document.querySelector("[data-i]");
+  if (!cards.length) return;
+  let cur = 0;
+  const n = cards.length;
+  const layout = () => {
+    cards.forEach((c, i) => {
+      const k = (i - cur + n) % n;
+      c.style.transform = `translate(${k * 14}px, ${-k * 14}px) scale(${1 - k * 0.04})`;
+      c.style.opacity = k < 3 ? String(1 - k * 0.28) : "0";
+      c.style.zIndex = String(n - k);
+      c.setAttribute("aria-hidden", String(k !== 0));
+    });
+    if (out) out.textContent = String(cur + 1);
   };
-
-  window.addEventListener("resize", () => { size(); draw(performance.now() / 1000); });
-  if ("IntersectionObserver" in window) new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; }).observe(canvas);
-  size();
-  draw(0);
-  if (reduce) return;
-  let last = 0;
-  (function frame(now) {
-    if (visible && now - last > 33) { draw(now / 1000); last = now; }
-    requestAnimationFrame(frame);
-  })(0);
+  document.querySelectorAll(".arrows button").forEach((b) => b.addEventListener("click", () => {
+    cur = (cur + Number(b.dataset.dir) + n) % n;
+    layout();
+  }));
+  layout();
 }
 
 function dial() {
@@ -88,11 +77,11 @@ function dial() {
 
 function reveal() {
   if (reduce || !("IntersectionObserver" in window)) return;
-  const sel = ".f-row, .loyal-l, .gcard, .tile, .dial-h, .how h2, .tr, .end > *";
+  const sel = ".pf-r h2, .panel, .why-l, .stack, .swapw, .rw-r, .tiers-head, .tcard, .ft-top";
   const els = Array.from(document.querySelectorAll(sel));
   els.forEach((el) => {
     const group = Array.from(el.parentElement.children).filter((x) => x.matches(sel));
-    el.style.setProperty("--d", `${Math.min(group.indexOf(el), 6) * 70}ms`);
+    el.style.setProperty("--d", `${Math.min(group.indexOf(el), 6) * 80}ms`);
     el.classList.add("rv");
   });
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -101,6 +90,7 @@ function reveal() {
   els.forEach((el) => io.observe(el));
 }
 
-depth();
+tabs();
+stack();
 dial();
 reveal();

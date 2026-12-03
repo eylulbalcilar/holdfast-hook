@@ -284,7 +284,7 @@ h3 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; }
   height: 100svh;
   min-height: 680px;
   overflow: hidden;
-  background: #14161c;
+  background: #1c1f28;
   color: #f3efe6;
   --hl: rgba(243, 239, 230, 0.16);
   --hm: rgba(243, 239, 230, 0.62);

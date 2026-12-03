@@ -1,6 +1,6 @@
 // holdfast / silk
 // A slow, soft silk surface drawn in a fragment shader, in the site palette (linen, cream, khaki).
-// Used behind the hero (faded out on the left so the copy stays clean) and behind the rewards card.
+// Used full-bleed behind the hero and behind the rewards card.
 // No ripples or blobs: the folds drift on their own and shift a little with the cursor.
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -97,5 +97,5 @@ function silk(canvas, mask) {
   })(0);
 }
 
-silk(document.getElementById("silk"), true);
+silk(document.getElementById("silk"), false);
 silk(document.getElementById("silk2"), false);

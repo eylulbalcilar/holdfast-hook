@@ -87,16 +87,6 @@ function pixelArt() {
     const rows = ART[el.dataset.pix];
     if (rows) all.push([el, build(el, rows)]);
   });
-  // Decorative scattered pixels in the hero
-  document.querySelectorAll(".pixels").forEach((el, k) => {
-    const cols = k === 0 ? 4 : 5, rows = k === 0 ? 6 : 3;
-    el.style.gridTemplateColumns = `repeat(${cols}, 14px)`;
-    for (let i = 0; i < cols * rows; i++) {
-      const c = document.createElement("i");
-      c.style.opacity = Math.random() < 0.45 ? (0.15 + Math.random() * 0.75).toFixed(2) : "0";
-      el.appendChild(c);
-    }
-  });
   if (!("IntersectionObserver" in window) || reduce) { all.forEach(([, c]) => light(c)); return; }
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
